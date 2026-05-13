@@ -7,6 +7,7 @@ import ResultsCard from "@/components/ResultsCard";
 import FileUpload from "@/components/FileUpload";
 import InvoiceUpload from "@/components/InvoiceUpload";
 import POSConnector from "@/components/POSConnector";
+import ProductLookup from "@/components/ProductLookup";
 import { FormInput, AllergenReviewResult } from "@/types/allergen";
 import { ParsedRecipeItem } from "@/types/contract";
 import { AlertCircle, ChevronDown, ChevronUp, Cpu, Sparkles } from "lucide-react";
@@ -145,6 +146,7 @@ function HomeContent() {
 
             {inputsExpanded && (
               <div className="px-5 pb-5 space-y-6 border-t border-slate-100 pt-5">
+                <ProductLookup onProductSelected={loadItem} />
                 <FileUpload onItemsExtracted={handleItemsExtracted} />
                 <InvoiceUpload onItemsExtracted={handleItemsExtracted} />
                 <POSConnector onMenuImported={(items, sourceName) => {
