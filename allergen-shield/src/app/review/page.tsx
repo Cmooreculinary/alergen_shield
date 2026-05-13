@@ -9,7 +9,7 @@ import InvoiceUpload from "@/components/InvoiceUpload";
 import POSConnector from "@/components/POSConnector";
 import { FormInput, AllergenReviewResult } from "@/types/allergen";
 import { ParsedRecipeItem } from "@/types/contract";
-import { AlertCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { AlertCircle, ChevronDown, ChevronUp, Cpu, Sparkles } from "lucide-react";
 
 const EMPTY_FORM: FormInput = {
   recipeOrItemName: "",
@@ -106,6 +106,19 @@ function HomeContent() {
           review, label verification, and appropriate food-safety procedures.
         </p>
       </div>
+
+      {/* Engine mode banner */}
+      {!process.env.NEXT_PUBLIC_HAS_API_KEY && (
+        <div className="bg-slate-100 border border-slate-300 rounded-2xl px-5 py-3 flex items-center gap-3">
+          <Cpu className="w-4 h-4 text-slate-500 shrink-0" />
+          <p className="text-slate-600 text-sm flex-1">
+            <strong>Rule-Based Mode</strong> — Running without an Anthropic API key. Reviews use the built-in allergen engine. Add an <code className="bg-slate-200 px-1 rounded text-xs">ANTHROPIC_API_KEY</code> to <code className="bg-slate-200 px-1 rounded text-xs">.env.local</code> to unlock Claude AI analysis.
+          </p>
+          <span className="shrink-0 flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-1 rounded-full border border-amber-200">
+            <Cpu className="w-3 h-3" /> Free
+          </span>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* Left: Form + input tools */}

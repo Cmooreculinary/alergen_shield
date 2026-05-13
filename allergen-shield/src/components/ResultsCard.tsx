@@ -14,6 +14,8 @@ import {
   Copy,
   Check,
   Siren,
+  Cpu,
+  Sparkles,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -105,9 +107,22 @@ export default function ResultsCard({ result }: ResultsCardProps) {
       {/* Header */}
       <div className="bg-slate-800 px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="flex-1">
-          <p className="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">
-            Allergen Shield — Risk Review
-          </p>
+          <div className="flex items-center gap-2 mb-1">
+            <p className="text-slate-400 text-xs font-medium uppercase tracking-wider">
+              Allergen Shield — Risk Review
+            </p>
+            {result.analysisMode === "rule-based" ? (
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-900 text-amber-300 border border-amber-700">
+                <Cpu className="w-3 h-3" />
+                Rule-Based Engine
+              </span>
+            ) : result.analysisMode === "claude" ? (
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-900 text-blue-300 border border-blue-700">
+                <Sparkles className="w-3 h-3" />
+                Claude AI
+              </span>
+            ) : null}
+          </div>
           <h2 className="text-white text-lg font-bold">{result.recipe_or_item_name}</h2>
         </div>
         <div className="flex items-center gap-2">

@@ -49,6 +49,7 @@ export interface AllergenReviewResult {
   disclaimer: string;
   is_emergency?: boolean;
   emergency_message?: string;
+  analysisMode?: "claude" | "rule-based";
 }
 
 export interface SampleCase {
