@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Shield, Link2, FileText, HelpCircle, ShieldCheck } from "lucide-react";
+import { Shield, Link2, FileText, HelpCircle, ShieldCheck, ChefHat } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: <Shield className="w-4 h-4" />, exact: true },
   { href: "/how-it-works", label: "How It Works", icon: <HelpCircle className="w-4 h-4" />, exact: false },
   { href: "/review", label: "Review", icon: <ShieldCheck className="w-4 h-4" />, exact: false },
+  { href: "/kitchen", label: "Kitchen", icon: <ChefHat className="w-4 h-4" />, exact: false },
   { href: "/contracts", label: "Contracts", icon: <FileText className="w-4 h-4" />, exact: false },
   { href: "/pos", label: "POS", icon: <Link2 className="w-4 h-4" />, exact: false },
 ];
